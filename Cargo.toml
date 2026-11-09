@@ -1,0 +1,13 @@
+[package]
+name = "wnet"
+version = "0.1.0"
+edition = "2024"
+description = "Network traffic monitor for Wayland, shown as a minimized window's icon and title (port of wmnet)"
+license = "GPL-2.0-or-later"
+
+[dependencies]
+iconlets = { path = "../iconlets" }
+
+[profile.release]
+strip = true
+lto = true

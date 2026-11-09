@@ -1,0 +1,91 @@
+.Dd $Mdocdate$
+.Dt WNET 1
+.Os
+.Sh NAME
+.Nm wnet
+.Nd show network traffic as a minimized Wayland window's icon and title
+.Sh SYNOPSIS
+.Nm
+.Op Fl lw
+.Op Fl B Ar color
+.Op Fl d Ar display
+.Op Fl F Ar color
+.Op Fl i Ar interval
+.Op Fl L Ar label
+.Op Fl r Ar color
+.Op Fl t Ar color
+.Op Fl W Ar device
+.Op Fl x Ar maxrate
+.Sh DESCRIPTION
+.Nm
+shows network traffic as its window icon: a speedometer showing the faster
+of the receive (rx) and transmit (tx) rates in its color, lights showing
+whether packets were received or sent, and a graph with rx growing from the
+bottom and tx from the top.
+The window title shows the interface and both rates.
+It requests to be minimized on startup, and again whenever its window is
+activated, e.g. by restoring it, and asks to be left out of window
+switchers where the compositor supports KDE's
+.Sy org_kde_plasma_shell
+protocol.
+Setting the icon requires compositor support for the
+.Sy xdg-toplevel-icon-v1
+protocol.
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl B Ar color
+Background color of the label, black by default.
+.It Fl d Ar display
+Connect to the Wayland display socket
+.Ar display
+instead of
+.Ev WAYLAND_DISPLAY .
+.It Fl F Ar color
+Text color of the label, white by default.
+.It Fl i Ar interval
+Update every
+.Ar interval
+seconds, 0.1 or more, instead of every second.
+The graph scrolls by one pixel per update.
+.It Fl L Ar label
+Show
+.Ar label
+below the graph.
+.It Fl l
+Use a logarithmic scale, which shows both slow and fast traffic, e.g. with
+.Fl x Ar 10000000 .
+.It Fl r Ar color
+Color for rx, red by default.
+.It Fl t Ar color
+Color for tx, white by default.
+.It Fl W Ar device
+Monitor the network interface
+.Ar device
+instead of following whichever interface carries the default route.
+.It Fl w
+Behave like a normal window: do not request minimization on startup or
+when activated, and do not skip window switchers.
+The window shows the same icon.
+.It Fl x Ar maxrate
+Bytes per second at the top of the graph, 120000 by default.
+.El
+.Pp
+Colors are X11 color names such as
+.Ql steel blue ,
+or given as
+.Ql #RRGGBB
+or
+.Ql rgb:RR/GG/BB .
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /proc/net/dev
+Interface counters.
+.It Pa /proc/net/route , Pa /proc/net/ipv6_route
+Routing tables, to find the default route.
+.El
+.Sh AUTHORS
+.Nm
+is a port of wmnet, written by
+.An Jesse B. Off
+and
+.An Katharine Osborne Aq Mt kaos@digitalkaos.net .
