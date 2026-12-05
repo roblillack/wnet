@@ -6,9 +6,11 @@ and transmitted (tx) packets, and a graph with rx growing from the bottom and
 tx from the top — and its window title the interface and both rates as
 text, e.g. `wlp3s0: ↓1.2 MB/s ↑40.3 kB/s`.
 
+![wnet in canoe](screenshot.png)
+
 A Rust port of wmnet by Jesse B. Off and Katharine Osborne, from the
 [Window Maker dockapps collection](https://repo.or.cz/dockapps.git), built on the
-[iconlets](../iconlets) crate. wmnet draws with plain X11 calls rather than
+[iconlets](https://github.com/roblillack/iconlets) crate. wmnet draws with plain X11 calls rather than
 pixmaps; those are redone pixel for pixel, with its arrow bitmap and the X11
 `5x8` font. X11 window icons are replaced by the
 [`xdg-toplevel-icon-v1`](https://wayland.app/protocols/xdg-toplevel-icon-v1)
@@ -61,10 +63,12 @@ Linux only; traffic comes from `/proc/net/dev`, the default route from
 
 ## Building
 
-Needs the [iconlets](../iconlets) crate checked out next to this one.
-
+    git clone https://github.com/roblillack/wnet
+    cd wnet
     cargo build --release
+
+The binary ends up in `target/release/wnet`.
 
 ## License
 
-GPL-2.0-or-later, like wmnet.
+GPL-2.0-or-later, like wmnet. See [COPYING](COPYING).

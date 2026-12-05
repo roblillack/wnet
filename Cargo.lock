@@ -100,6 +100,8 @@ checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
 [[package]]
 name = "iconlets"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "126e11e9ebf9cfe95b17ae107fc3ede949417123ea668e290fa27f8627333ed0"
 dependencies = [
  "bitflags",
  "smithay-client-toolkit",

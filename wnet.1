@@ -1,4 +1,4 @@
-.Dd $Mdocdate$
+.Dd December 5, 2026
 .Dt WNET 1
 .Os
 .Sh NAME
@@ -23,8 +23,14 @@ of the receive (rx) and transmit (tx) rates in its color, lights showing
 whether packets were received or sent, and a graph with rx growing from the
 bottom and tx from the top.
 The window title shows the interface and both rates.
-It requests to be minimized on startup, and again whenever its window is
-activated, e.g. by restoring it, and asks to be left out of window
+Where the compositor supports the
+.Sy xx-iconlet-v1
+protocol,
+.Nm
+declares its window an iconlet, which the compositor keeps minimized and
+out of window lists and switchers.
+Otherwise, it requests to be minimized on startup, and again whenever its
+window is activated, e.g. by restoring it, and asks to be left out of window
 switchers where the compositor supports KDE's
 .Sy org_kde_plasma_shell
 protocol.
@@ -37,8 +43,10 @@ protocol.
 Background color of the label, black by default.
 .It Fl d Ar display
 Connect to the Wayland display socket
-.Ar display
-instead of
+.Ar display ,
+a name in
+.Ev XDG_RUNTIME_DIR
+or an absolute path, instead of the one in
 .Ev WAYLAND_DISPLAY .
 .It Fl F Ar color
 Text color of the label, white by default.
@@ -83,9 +91,14 @@ Interface counters.
 .It Pa /proc/net/route , Pa /proc/net/ipv6_route
 Routing tables, to find the default route.
 .El
+.Sh SEE ALSO
+.Lk https://github.com/roblillack/iconlets
 .Sh AUTHORS
-.Nm
-is a port of wmnet, written by
+.An -nosplit
+wmnet was written by
 .An Jesse B. Off
 and
 .An Katharine Osborne Aq Mt kaos@digitalkaos.net .
+.Nm ,
+its Wayland port, was written by
+.An Robert Lillack Aq Mt rob@lillack.net .
