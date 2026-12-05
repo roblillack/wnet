@@ -10,6 +10,8 @@ While pre-1.0, the minor version is bumped for breaking changes.
 
 ## [Unreleased] - ReleaseDate
 
+## [0.1.0] - 2026-12-05
+
 First release.
 
 ### Added
@@ -24,4 +26,5 @@ First release.
   page.
 
 <!-- next-url -->
-[Unreleased]: https://github.com/roblillack/wnet/commits/HEAD
+[Unreleased]: https://github.com/roblillack/wnet/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/roblillack/wnet/commits/v0.1.0
