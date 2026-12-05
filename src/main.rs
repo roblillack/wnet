@@ -331,6 +331,7 @@ fn main() {
             Status {
                 title: title(&sample),
                 icon: face(&graph, &sample, &opts),
+                tooltip: String::new(),
             }
         });
 }
